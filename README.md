@@ -30,7 +30,7 @@ El proyecto está organizado de la siguiente manera:
 ├── .gitignore                       # Archivo de exclusión para Git (archivos pesados/caché)
 ├── README.md                        # Presentación principal del proyecto
 └── requirements.txt                 # Dependencias y librerías del proyecto
-
+````
 ⚙️ Fases del Pipeline de Datos (Notebooks)
 El flujo de trabajo técnico se divide de forma modular en 4 fases secuenciales:
 

@@ -31,65 +31,55 @@ El proyecto está organizado de la siguiente manera:
 ├── README.md                        # Presentación principal del proyecto
 └── requirements.txt                 # Dependencias y librerías del proyecto
 ````
-⚙️ Fases del Pipeline de Datos (Notebooks)
+## ⚙️ Fases del Pipeline de Datos (Notebooks)
 El flujo de trabajo técnico se divide de forma modular en 4 fases secuenciales:
 
-🧹 01. Extracción y Limpieza de Datos (ETL)
-Objetivo: Importación del dataset bruto de e-commerce, tratamiento de valores nulos o duplicados, y estandarización de variables estructurales.
+El flujo de trabajo técnico se divide de forma modular en 4 fases secuenciales ubicadas en la carpeta `notebooks/`:
 
-Resultado: Exportación del dataset inicial saneado en formato optimizado a la carpeta DATOS/ETL/.
+* 🧹 **01. Extracción y Limpieza de Datos (ETL):** Importación del dataset sintético *Ecommerce Customer Behavior*, y comprobación de consistencia.
+* 🔍 **02. Exploración y Análisis de Datos (EDA):** Análisis estadístico (monovariable y multivariable) para descubrir patrones y variables de fricción.
+* 🛠 **03. Preprocesamiento de Datos y Feature Engineering:** Tratamiento de nulos mediante imputación predictiva KNN, creación de nuevas variables de alto valor predictivo (como *Spend_Velocity* y *Digital_Activity_Score*) y selección de atributos basada en la ganancia de información (Entropía/Información Mutua).
+* 🤖 **04. Modelado y Despliegue del Agente:** Optimización bayesiana de hiperparámetros con *Optuna*, entrenamiento de los clasificadores, evaluación de métricas y despliegue de la lógica del Agente de IA.
 
-🔍 02. Exploración y Análisis de Datos (EDA)
-Objetivo: Análisis estadístico y visualización profunda de comportamientos de compra, correlaciones ocultas y variables críticas asociadas al abandono del cliente.
+---
 
-Resultado: Descubrimiento de patrones clave y exportación del conjunto analizado a la carpeta DATOS/EDA/.
+## 🚀 Capacidades del Agente Inteligente
 
-🛠️ 03. Preprocesamiento de Datos y Feature Engineering
-Objetivo: Transformación de variables categóricas (Encoding), escalado de variables numéricas, técnicas de balanceo de datos (si aplica) y partición matricial de conjuntos de entrenamiento y test (X_train, X_test, y_train, y_test).
+El agente no es un modelo pasivo, sino un consultor estratégico automatizado que obedece a 4 reglas clave:
+1. **Rankings de Alto Riesgo:** Extrae bajo demanda el *top* de clientes más propensos a la fuga evaluando la base de datos completa.
+2. **Diagnóstico Individual (XAI Local):** Utiliza SHAP para examinar a un usuario concreto y desglosar visualmente qué variables exactas están provocando su riesgo de fuga (ej. exceso de llamadas a atención al cliente).
+3. **Diagnóstico Global (XAI Global):** Evalúa e informa sobre las fricciones o problemas operativos que causan la mayor pérdida de clientes a nivel empresa.
+4. **Redacción de Correos de Retención:** Redacta automáticamente correos persuasivos y personalizados ofreciendo soluciones (o descuentos) basados en el motivo matemático real de la predicción de fuga.
 
-Resultado: Datos listos para el entrenamiento guardados en DATOS/Preprocesamiento/.
+---
 
-🤖 04. Modelado y Despliegue del Agente
-Objetivo: Entrenamiento de algoritmos predictivos de clasificación, evaluación mediante métricas estándar de Machine Learning (Accuracy, Recall, F1-Score, ROC-AUC) y la posterior integración del modelo con la lógica del Agente de IA.
+## 🛠 Tecnologías y Librerías Utilizadas
 
-🚀 Capacidades Demostradas del Agente Inteligente
-El agente no es solo un modelo predictivo pasivo; actúa como un gestor de retención automatizado. El sistema es capaz de:
+El *core* tecnológico se fundamenta en el ecosistema de **Python 3.13.3**:
+* **Manipulación y Análisis de Datos:** `pandas`, `numpy`, `matplotlib`.
+* **Machine Learning y Preprocesamiento:** `scikit-learn`, algoritmo `XGBoost`.
+* **Optimización de Hiperparámetros:** `optuna`.
+* **IA Explicable (XAI):** `shap`.
+* **Interfaz de Usuario / Agente:** `gradio` (interfaz interactiva) y `LMStudio` (para conectar el LLM en local).
 
-Rankings de Alto Riesgo en Tiempo Real: Extracción bajo demanda del top de clientes más propensos a la fuga con porcentajes de confianza exactos (ej. Cliente ID: 5354 | Riesgo: 99.6%).
+---
 
-Diagnóstico de Cliente Individual: Capacidad para examinar el historial analítico de un usuario y desglosar las razones cuantitativas de su puntuación de churn.
+## 💻 Instalación y Uso Local
 
-Generación Automatizada de Copywriting de Retención: Redacción automatizada de correos electrónicos adaptados. Si detecta un cliente valioso en riesgo, diseña propuestas personalizadas (como cupones de descuento o incentivos de lealtad) sin intervención humana directa.
-
-🛠️ Tecnologías y Librerías Utilizadas
-El core tecnológico de este desarrollo se fundamenta en el ecosistema de Python:
-
-Manipulación de Datos: pandas, numpy
-
-Machine Learning & Preprocesamiento: scikit-learn
-
-Serialización de Modelos: pickle / os
-
-Interfaz de Usuario / Agente: Gradio (para interfaz interactiva), integración de LLMs.
-
-💻 Instalación y Uso Local
 Para replicar este proyecto en tu entorno local, sigue estos pasos:
 
-Clonar el repositorio:
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/teerueel/AgenteRetencionClientes.git
+   cd AgenteRetencionClientes
+2. **Instalar dependencias:**
+   ```bash
+   pip install -r requirements.txt
+3. **Despliegue del LLM: Inicia LMStudio localmente, descarga el modelo Meta-Llama-8B-Instruct y activa el servidor local en el puerto correspondiente.**
+4. Ejecutar los scripts. Al ejecutar 04_Modelado.ipynb se abrirá el agente en el navegador.
+   
 
-Bash
-git clone [https://github.com/teerueel/AgenteRetencionClientes.git](https://github.com/teerueel/AgenteRetencionClientes.git)
-cd AgenteRetencionClientes
-Crear y activar un entorno virtual:
-
-Bash
-python -m venv venv
-venv\Scripts\activate  # Comando para Windows
-Instalar las dependencias requeridas:
-
-Bash
-pip install -r requirements.txt
 ✒️ Autor
 Antonio - Desarrollo e Investigación del TFG - GitHub: teerueel
 
-Desarrollado como parte del plan de estudios oficial para la obtención del Título de Grad
+Desarrollado como parte del Trabajo de Fin de Grado en Informática por la Universidad de Murcia.

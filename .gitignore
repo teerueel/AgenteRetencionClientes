@@ -1,0 +1,16 @@
+# Archivos de datos pesados (evita subirlos a GitHub)
+data/
+*.pkl
+*.csv
+*.xlsx
+
+# Entornos virtuales
+env/
+venv/
+.env
+
+# Caché de Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

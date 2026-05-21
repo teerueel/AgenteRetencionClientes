@@ -1,0 +1,26 @@
+# Manipulación y Análisis de Datos
+pandas
+numpy
+
+# Visualización
+matplotlib
+seaborn
+
+# Machine Learning y Modelado
+scikit-learn
+xgboost
+optuna
+
+# Explicabilidad del Modelo
+shap
+
+# Interfaz de Usuario / Pruebas
+gradio
+
+# Agente Inteligente / LLM
+langchain-core
+langchain-openai
+langgraph
+
+# Utilidades
+python-dotenv
